@@ -1,6 +1,10 @@
 # Blockchain Practicalities
 
-Coursework using Hardhat and Ethereum Sepolia.
+Assignments 4–6. The projects use Hardhat and OpenZeppelin, with contracts deployed on Ethereum Sepolia.
+
+- [Assignment 4 — first contracts](#assignment-4-preparing-for-the-development)
+- [Assignment 5 — ERC20 token](#assignment-5-erc20-token)
+- [Assignment 6 — contract upgrade](#assignment-6-contract-upgradeability)
 
 ## Assignment 4 Preparing for the development
 
@@ -23,9 +27,50 @@ MyToken (`MTK`) is an ERC20 token with an initial supply of 1,000,000 tokens and
 
 All 7 tests passed, including minting permissions, transfers, balances and allowances.
 
-## Running the project
+## Assignment 6 Contract Upgradeability
 
-From the assignment folder, with Node.js 24 LTS:
+MyToken was deployed behind a UUPS proxy and upgraded from V1 to V2. The proxy address stayed the same. V2 adds `version()`, which returns `V2`, and keeps the existing token data.
+
+[Token V1](assignment-6/contracts/MyTokenV1.sol) · [Proxy](assignment-6/contracts/TokenProxy.sol) · [Token V2](assignment-6/contracts/MyTokenV2.sol) · [Deployment module](assignment-6/ignition/modules/UpgradeDemo.ts) · [Tests](assignment-6/test/Upgrade.ts)
+
+Before the upgrade, 100 MTK were minted through the V1 proxy and 25 MTK were sent to the second MetaMask account. These links show the results:
+
+| Check | Explorer | Screenshot |
+| --- | --- | --- |
+| Mint 100 MTK — Success | [Mint transaction](https://sepolia.etherscan.io/tx/0x563705976155673c80a0617a916a39b60e6601a45f2dc80399d6c20428d56bb2) | [Mint](assignment-6/evidence/01-mint-v1.jpg) |
+| Transfer 25 MTK — Success | [Transfer transaction](https://sepolia.etherscan.io/tx/0x193024016407367c5d93ab38d5d3f019d1c341e43f455d7a14892f197a57392d) | [Transfer](assignment-6/evidence/02-transfer-v1.jpg) |
+| Upgrade to V2 — Success | [Upgrade transaction](https://sepolia.etherscan.io/tx/0xa1fe094730445afce4e57f78f5eea762ebc465846016dfcd8b5ed594308977f0) | [Upgrade](assignment-6/evidence/03-upgrade-v2.jpg), [event](assignment-6/evidence/04-upgraded-event.jpg) |
+| Balances after upgrade | [Token holders](https://sepolia.etherscan.io/token/0x687854710e2Aaf6cf20849C90c70eE6ca91122cd) | [Balances](assignment-6/evidence/05-balances-after-upgrade.jpg) |
+| `version()` returns `V2` | [Read through the proxy](https://eth-sepolia.blockscout.com/address/0x687854710e2Aaf6cf20849C90c70eE6ca91122cd?tab=read_write_proxy) | [V2 output](assignment-6/evidence/06-version-v2.jpg) |
+
+For balances, open the **Holders** tab. For `version()`, search for **version** and expand the function; the output is **`(string): V2`**. No wallet connection is needed to read it.
+
+| Value | Before upgrade | After upgrade |
+| --- | --- | --- |
+| Owner balance | 1,000,075 MTK | 1,000,075 MTK |
+| Second account balance | 25 MTK | 25 MTK |
+| Total supply | 1,000,100 MTK | 1,000,100 MTK |
+
+The balances were checked at blocks 12245901 and 12245911. All 7 tests passed, including checks that balances, allowances and ownership survive the upgrade.
+
+[Before/after report and transaction links](assignment-6/evidence/upgrade-report.json) · [Ignition journal](assignment-6/ignition/deployments/chain-11155111/journal.jsonl)
+
+<details>
+<summary>Contract addresses</summary>
+
+Token operations go through the proxy. The implementations contain the logic, so their Transactions tabs can be empty. The ETH balance shown on an address page is separate from the MTK balances.
+
+- Proxy: `0x687854710e2Aaf6cf20849C90c70eE6ca91122cd`
+- V1: `0x16D071822166A7d52b42EeA0a6a97C46e9628B30` — [deployment](https://sepolia.etherscan.io/tx/0xd365941c28d1699637e068f37d4cb208a05b406f38ca3ab58681db0ba6307c9c)
+- V2: `0x34aE3F291750EAd8967e5eFE759B3392c26b30A6` — [deployment](https://sepolia.etherscan.io/tx/0x20bcfe38774aca9a0078367a59b6321be30ae570e031f756a608391f32f5ae61)
+
+Blockscout calls its EIP-1967 detector "Transparent Proxy". This project uses UUPS: upgrade permission is checked by `MyTokenV1._authorizeUpgrade()` in the implementation.
+
+</details>
+
+## Running the projects
+
+Use Node.js 24 LTS. Open the assignment folder and run:
 
 ```bash
 npm ci
@@ -33,3 +78,44 @@ npx hardhat build
 npx hardhat test
 npx tsc --noEmit
 ```
+
+On this Windows machine, the native Hardhat dependency was blocked by Application Control, so builds and tests were run in Ubuntu WSL with Linux dependencies.
+
+<details>
+<summary>Deploying on Sepolia</summary>
+
+Set the RPC URL and private key in the Hardhat keystore, entering the values at the prompts:
+
+```bash
+npx hardhat keystore set SEPOLIA_RPC_URL
+npx hardhat keystore set SEPOLIA_PRIVATE_KEY
+```
+
+Run the relevant commands from the assignment folder.
+
+Assignment 4:
+
+```bash
+npx hardhat ignition deploy ignition/modules/Counter.ts --network sepolia
+npx hardhat ignition deploy ignition/modules/Greeter.ts --network sepolia
+npx hardhat run scripts/check-greeting.ts --network sepolia
+```
+
+Assignment 5:
+
+```bash
+npx hardhat ignition deploy ignition/modules/MyToken.ts --network sepolia
+```
+
+Assignment 6:
+
+```bash
+npx hardhat ignition deploy ignition/modules/UpgradeDemo.ts --network sepolia --parameters ignition/parameters.json
+node scripts/check-upgrade.js
+```
+
+The Assignment 6 module deploys V1 and the proxy, initializes 1,000,000 MTK, mints another 100 MTK, transfers 25 MTK, records the balances, deploys V2, upgrades the proxy and reads the balances and `version()` again. The recipient is set in `ignition/parameters.json`.
+
+For a local run, use `--network hardhatMainnet --deployment-id local-validation --write-localhost-deployment`, then run `node scripts/check-upgrade.js local-validation`.
+
+</details>

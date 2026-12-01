@@ -1,0 +1,52 @@
+{
+  "chainId": 11155111,
+  "owner": "0xb7a301876fa233a752590a6c6ef60c15fd624226",
+  "recipient": "0xBffcA302B07F83Be5099aF18F545fD74FA9Ace98",
+  "proxy": "0x687854710e2Aaf6cf20849C90c70eE6ca91122cd",
+  "implementationV1": "0x16D071822166A7d52b42EeA0a6a97C46e9628B30",
+  "implementationV2": "0x34aE3F291750EAd8967e5eFE759B3392c26b30A6",
+  "before": {
+    "ownerBalance": "1000075.0",
+    "recipientBalance": "25.0",
+    "totalSupply": "1000100.0"
+  },
+  "after": {
+    "ownerBalance": "1000075.0",
+    "recipientBalance": "25.0",
+    "totalSupply": "1000100.0",
+    "version": "V2"
+  },
+  "balancesPreserved": true,
+  "transactions": {
+    "MyTokenV1": {
+      "hash": "0xd365941c28d1699637e068f37d4cb208a05b406f38ca3ab58681db0ba6307c9c",
+      "blockNumber": 12245884,
+      "url": "https://sepolia.etherscan.io/tx/0xd365941c28d1699637e068f37d4cb208a05b406f38ca3ab58681db0ba6307c9c"
+    },
+    "TokenProxy": {
+      "hash": "0xede6cee37608870603b365ab3a012ee31785d3962be8bf126a70dc9ea0feff1a",
+      "blockNumber": 12245891,
+      "url": "https://sepolia.etherscan.io/tx/0xede6cee37608870603b365ab3a012ee31785d3962be8bf126a70dc9ea0feff1a"
+    },
+    "MintV1": {
+      "hash": "0x563705976155673c80a0617a916a39b60e6601a45f2dc80399d6c20428d56bb2",
+      "blockNumber": 12245896,
+      "url": "https://sepolia.etherscan.io/tx/0x563705976155673c80a0617a916a39b60e6601a45f2dc80399d6c20428d56bb2"
+    },
+    "TransferV1": {
+      "hash": "0x193024016407367c5d93ab38d5d3f019d1c341e43f455d7a14892f197a57392d",
+      "blockNumber": 12245901,
+      "url": "https://sepolia.etherscan.io/tx/0x193024016407367c5d93ab38d5d3f019d1c341e43f455d7a14892f197a57392d"
+    },
+    "MyTokenV2": {
+      "hash": "0x20bcfe38774aca9a0078367a59b6321be30ae570e031f756a608391f32f5ae61",
+      "blockNumber": 12245906,
+      "url": "https://sepolia.etherscan.io/tx/0x20bcfe38774aca9a0078367a59b6321be30ae570e031f756a608391f32f5ae61"
+    },
+    "UpgradeToV2": {
+      "hash": "0xa1fe094730445afce4e57f78f5eea762ebc465846016dfcd8b5ed594308977f0",
+      "blockNumber": 12245911,
+      "url": "https://sepolia.etherscan.io/tx/0xa1fe094730445afce4e57f78f5eea762ebc465846016dfcd8b5ed594308977f0"
+    }
+  }
+}
