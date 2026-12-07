@@ -1,0 +1,13 @@
+{
+  "address": "0x350d8fdb1faa13Ab1E9033F65646355a6350b02E",
+  "chainId": 11155111,
+  "status": 1,
+  "blockNumber": 12252474,
+  "owners": [
+    "0xB7A301876fA233A752590A6c6Ef60C15fD624226",
+    "0xBffcA302B07F83Be5099aF18F545fD74FA9Ace98"
+  ],
+  "threshold": "2",
+  "transactionCount": "0",
+  "balanceWei": "0"
+}

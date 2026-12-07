@@ -1,0 +1,26 @@
+{
+  "executionBlocked": true,
+  "executionError": "NotEnoughConfirmations",
+  "blockNumber": 12257666,
+  "transactionId": "0",
+  "recipient": "0xBffcA302B07F83Be5099aF18F545fD74FA9Ace98",
+  "amountWei": "100000000000000",
+  "confirmationCount": "1",
+  "executed": false,
+  "owners": [
+    "0xB7A301876fA233A752590A6c6Ef60C15fD624226",
+    "0xBffcA302B07F83Be5099aF18F545fD74FA9Ace98"
+  ],
+  "approvals": [
+    true,
+    false
+  ],
+  "events": [
+    {
+      "hash": "0xda923521cf10657aacd4014fe4afea1348c590595c1be3515cfbc3685267a3a0",
+      "blockNumber": 12257663,
+      "owner": "0xBffcA302B07F83Be5099aF18F545fD74FA9Ace98",
+      "transactionId": "0"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "hash": "0xf6ae65a7dc31b667dd5b15b7ba91248807c035e228095eda1334b18446e0411c",
+  "status": 1,
+  "blockNumber": 12257789,
+  "transactionId": "0",
+  "executor": "0xBffcA302B07F83Be5099aF18F545fD74FA9Ace98",
+  "recipient": "0xBffcA302B07F83Be5099aF18F545fD74FA9Ace98",
+  "amountETH": "0.0001",
+  "confirmationCount": "2",
+  "executed": true,
+  "walletBalanceBeforeETH": "0.0002",
+  "walletBalanceAfterETH": "0.0001",
+  "recipientBalanceBeforeETH": "0.0105014539971944",
+  "recipientBalanceAfterETH": "0.010376240995843122",
+  "executionFeeETH": "0.000225213001351278",
+  "recipientDeltaMatches": true,
+  "repeatExecutionBlocked": true,
+  "repeatExecutionError": "AlreadyExecuted"
+}

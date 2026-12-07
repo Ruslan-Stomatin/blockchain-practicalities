@@ -1,10 +1,11 @@
 # Blockchain Practicalities
 
-Assignments 4–6. The projects use Hardhat and OpenZeppelin, with contracts deployed on Ethereum Sepolia.
+Assignments 4–7, using Hardhat and OpenZeppelin, with contracts deployed on Ethereum Sepolia.
 
 - [Assignment 4 — first contracts](#assignment-4-preparing-for-the-development)
 - [Assignment 5 — ERC20 token](#assignment-5-erc20-token)
 - [Assignment 6 — contract upgrade](#assignment-6-contract-upgradeability)
+- [Assignment 7 — multi-signature wallet](#assignment-7-multi-signature-wallet)
 
 ## Assignment 4 Preparing for the development
 
@@ -43,7 +44,7 @@ Before the upgrade, 100 MTK were minted through the V1 proxy and 25 MTK were sen
 | Balances after upgrade | [Token holders](https://sepolia.etherscan.io/token/0x687854710e2Aaf6cf20849C90c70eE6ca91122cd) | [Balances](assignment-6/evidence/05-balances-after-upgrade.jpg) |
 | `version()` returns `V2` | [Read through the proxy](https://eth-sepolia.blockscout.com/address/0x687854710e2Aaf6cf20849C90c70eE6ca91122cd?tab=read_write_proxy) | [V2 output](assignment-6/evidence/06-version-v2.jpg) |
 
-For balances, open the **Holders** tab. For `version()`, search for **version** and expand the function; the output is **`(string): V2`**. No wallet connection is needed to read it.
+The Holders tab shows the token balances. The proxy's `version()` function returns **`(string): V2`**.
 
 | Value | Before upgrade | After upgrade |
 | --- | --- | --- |
@@ -68,9 +69,24 @@ Blockscout calls its EIP-1967 detector "Transparent Proxy". This project uses UU
 
 </details>
 
+## Assignment 7 Multi-signature Wallet
+
+A shared ETH wallet where both owners must approve a payment before it can be sent. Either owner can withdraw their approval while the payment is pending.
+
+[Contract](assignment-7/contracts/MultiSigWallet.sol) · [Deployment module](assignment-7/ignition/modules/MultiSigWallet.ts) · [Tests](assignment-7/test/MultiSigWallet.ts) · [How it works, business example and deployment steps](assignment-7/README.md)
+
+The build, all 17 tests, TypeScript checks and a local deployment passed. On Sepolia, both accounts approved a payment, Account 2 withdrew and restored its approval, and the payment was sent.
+
+- [Verified wallet and contract functions](https://eth-sepolia.blockscout.com/address/0x350d8fdb1faa13Ab1E9033F65646355a6350b02E?tab=read_write_contract)
+- [Deployment transaction](https://sepolia.etherscan.io/tx/0x746c8622a221866983a77aada5e61156ec6de52d01f2e97fd9619bab9f99e2f8)
+- [Successful payment of 0.0001 ETH](https://sepolia.etherscan.io/tx/0xf6ae65a7dc31b667dd5b15b7ba91248807c035e228095eda1334b18446e0411c), [screenshot](assignment-7/evidence/07-execute.png)
+- [All steps, transaction links and screenshots](assignment-7/README.md#public-demonstration)
+
+With only one approval, a read-only execution attempt returned `NotEnoughConfirmations`. After the second approval was restored, payment 0 sent 0.0001 ETH to Account 2 and left 0.0001 ETH in the wallet. A second execution attempt returned `AlreadyExecuted`. The rejected attempts were RPC checks, so they did not cost gas.
+
 ## Running the projects
 
-Use Node.js 24 LTS. Open the assignment folder and run:
+Runtime: Node.js 24 LTS. Working directory: the relevant assignment folder.
 
 ```bash
 npm ci
@@ -79,19 +95,19 @@ npx hardhat test
 npx tsc --noEmit
 ```
 
-On this Windows machine, the native Hardhat dependency was blocked by Application Control, so builds and tests were run in Ubuntu WSL with Linux dependencies.
+Builds and tests were run in Ubuntu WSL.
 
 <details>
 <summary>Deploying on Sepolia</summary>
 
-Set the RPC URL and private key in the Hardhat keystore, entering the values at the prompts:
+The encrypted Hardhat keystore supplies the Sepolia RPC URL and deployment key. Configuration commands:
 
 ```bash
 npx hardhat keystore set SEPOLIA_RPC_URL
 npx hardhat keystore set SEPOLIA_PRIVATE_KEY
 ```
 
-Run the relevant commands from the assignment folder.
+Each deployment command uses its assignment folder as the working directory.
 
 Assignment 4:
 
@@ -116,6 +132,6 @@ node scripts/check-upgrade.js
 
 The Assignment 6 module deploys V1 and the proxy, initializes 1,000,000 MTK, mints another 100 MTK, transfers 25 MTK, records the balances, deploys V2, upgrades the proxy and reads the balances and `version()` again. The recipient is set in `ignition/parameters.json`.
 
-For a local run, use `--network hardhatMainnet --deployment-id local-validation --write-localhost-deployment`, then run `node scripts/check-upgrade.js local-validation`.
+Assignment 6 local validation uses `--network hardhatMainnet --deployment-id local-validation --write-localhost-deployment`. The results are checked by `node scripts/check-upgrade.js local-validation`.
 
 </details>
